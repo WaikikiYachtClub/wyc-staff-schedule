@@ -1,0 +1,8 @@
+{
+  "name": "wyc-staff-schedule",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1c2d5a">
+  <title>WYC Kitchen Schedule</title>
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-view="grid">
+  <a class="skip" href="#schedule">Skip to the schedule</a>
+  <header class="top">
+    <div class="top__brand">
+      <img class="burgee" src="assets/images/burgee.png" alt="">
+      <div>
+        <img class="wordmark" src="assets/images/wordmark.png" alt="Waikiki Yacht Club">
+        <p class="dept">Dining &amp; Kitchen</p>
+      </div>
+    </div>
+    <div class="top__week">
+      <p class="eyebrow">Staff schedule</p>
+      <h1 id="week-title">Weekly schedule</h1>
+      <p class="manager">Manager: Bella Ceria</p>
+      <p id="week-note" class="week-note" hidden></p>
+    </div>
+    <div class="top__actions">
+      <div class="tabs" role="tablist" aria-label="Schedule view">
+        <button type="button" id="tab-grid" role="tab" aria-selected="true" aria-controls="view-grid">Grid</button>
+        <button type="button" id="tab-days" role="tab" aria-selected="false" aria-controls="view-days">Days</button>
+      </div>
+      <button type="button" class="print-btn" id="print-schedule">Print</button>
+    </div>
+  </header>
+
+  <div class="legend" aria-label="Color key">
+    <p class="legend__title">Key</p>
+    <ul class="legend__events">
+      <li><span class="key key--off">OFF</span> Not scheduled, 0 hours</li>
+      <li><span class="key key--closed">Closed</span> Holiday or close note, 0 hours</li>
+      <li><span class="key key--holiday">Holiday</span> Working a holiday shift</li>
+      <li><span class="key key--half">Half</span> 5 hours or less</li>
+      <li><span class="key key--check">Check</span> No start and end time, hours left blank</li>
+    </ul>
+    <ul class="legend__flags">
+      <li><span class="flag flag--under">Under 36</span> Week total</li>
+      <li><span class="flag flag--mid">36–40</span> Week total</li>
+      <li><span class="flag flag--over">Over 40</span> Week total</li>
+      <li><span class="flag flag--incomplete">Hours missing</span> A cell needs a time</li>
+    </ul>
+    <ul class="legend__names" id="legend-names"></ul>
+  </div>
+
+  <main id="schedule">
+    <p id="status" class="status">Loading the schedule…</p>
+    <section id="view-grid" role="tabpanel" aria-labelledby="tab-grid"></section>
+    <section id="view-days" role="tabpanel" aria-labelledby="tab-days" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Names and shifts only. Pay stays in the Excel file. This page is public.</p>
+    <p><a href="https://github.com/WaikikiYachtClub/wyc-staff-schedule/edit/main/data/schedule.csv">Update the week</a></p>
+  </footer>
+  <noscript>
+    <p class="status">Turn on JavaScript to load data/schedule.csv.</p>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
